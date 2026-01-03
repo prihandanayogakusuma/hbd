@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+    height:100vh;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffb6c1,#ffc0cb);
+    background-size:400% 400%;
+    animation:bgMove 14s ease infinite;
+    overflow:hidden;
+    color:#fff;
+}
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ===== LOCK ===== */
+#lock{
+    position:fixed;inset:0;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:9999;
+}
+#lock input{
+    padding:12px 20px;
+    border-radius:30px;
+    border:none;
+    margin:15px 0;
+}
+#lock button{
+    padding:10px 30px;
+    border-radius:30px;
+    border:none;
+    background:#ff4d6d;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ===== SLIDER ===== */
+.story{width:100vw;height:100vh;overflow:hidden}
+.slider{
+    display:flex;
+    width:1000vw; /* 10 slides */
+    height:100vh;
+    transition:transform .9s ease;
+}
+.slide{
+    width:100vw;
+    height:100vh;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+/* ===== CARD ===== */
+.card{max-width:380px;width:100%}
+
+/* ===== PHOTO ===== */
+.photo{
+    width:260px;height:360px;
+    margin:0 auto 20px;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.photo img{
+    width:100%;height:100%;
+    object-fit:cover;
+    animation:zoom 8s infinite alternate;
+}
+@keyframes zoom{
+    from{transform:scale(1)}
+    to{transform:scale(1.1)}
+}
+
+/* ===== TEXT ===== */
+h1{font-size:2rem;margin-bottom:10px}
+p{line-height:1.7;font-size:1rem}
+
+/* ===== BUTTON ===== */
+button{
+    margin-top:25px;
+    padding:14px 36px;
+    border:none;
+    border-radius:40px;
+    background:#fff;
+    color:#ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ===== LOVE EFFECT ===== */
+.heart{
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:#ff2f6e;
+    transform:rotate(45deg);
+    filter:drop-shadow(0 0 12px rgba(255,47,110,.9));
+    animation:loveFly 2.8s ease-out forwards;
+}
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:#ff2f6e;
+    border-radius:50%;
+}
+.heart::before{top:-11px;left:0}
+.heart::after{left:-11px;top:0}
+
+@keyframes loveFly{
+    0%{transform:translate(0,0) scale(.6) rotate(45deg);opacity:1}
+    100%{transform:translate(var(--x),var(--y)) scale(1.4) rotate(45deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== LOCK ===== -->
+<div id="lock">
+    <h2>🎁 Surprise Ulang Tahun</h2>
+    <input id="pass" type="password" placeholder="kata favorit">
+    <button onclick="unlock()">Buka 🎂</button>
+</div>
+
+<!-- ===== AUDIO (FIXED) ===== -->
+<audio id="music" preload="auto" loop>
+    <source src="musik/be-alright.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== STORY ===== -->
+<div class="story">
+<div class="slider" id="slider">
+
+<!-- SLIDE 1 -->
+<div class="slide"><div class="card">
+<div class="photo"><img src="foto/1.jpeg"></div>
+<h1>Happy Birthday 🎉</h1>
+<p>Hari ini bukan hari biasa ✨</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 2 -->
+<div class="slide"><div class="card">
+    <div class="photo"><img src="foto/2.jpeg"></div>
+<p>Karena hari ini<br>kamu bertambah satu tahun 🎂</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 3 -->
+<div class="slide"><div class="card">
+    <div class="photo"><img src="foto/3.jpeg"></div>
+<h1>💖 Tentang Kamu</h1>
+<p>Kamu selalu punya cara<br>bikin hari jadi lebih ringan 🤍</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 4 -->
+<div class="slide"><div class="card">
+<div class="photo"><img src="foto/4.jpeg"></div>
+<p>Terima kasih sudah hadir<br>dan jadi bagian ceritaku ✨</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 5 -->
+<div class="slide"><div class="card">
+    <div class="photo"><img src="foto/5.jpeg"></div>
+<p>Kadang kamu capek,<br>kadang kamu kuat,<br>dan itu nggak apa-apa 🌷</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 6 -->
+<div class="slide"><div class="card">
+<div class="photo"><img src="foto/6.jpeg"></div>
+<p>Aku harap kamu selalu dikelilingi<br>hal-hal yang bikin kamu senyum 😄</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 7 -->
+<div class="slide"><div class="card">
+    <div class="photo"><img src="foto/7.jpeg"></div>
+<h1>🌼 Doa Kecil</h1>
+<p>Semoga sehat,<br>bahagia,<br>dan langkahmu selalu ringan ✨</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 8 -->
+<div class="slide"><div class="card">
+<div class="photo"><img src="foto/8.jpeg"></div>
+<p>Semoga semua mimpimu<br>pelan-pelan jadi nyata 🤍</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 9 -->
+<div class="slide"><div class="card">
+    <div class="photo"><img src="foto/9.jpeg"></div>
+<p>Terima kasih sudah jadi<br>orang yang berarti 🎈</p>
+<button onclick="next()">Lanjut ➜</button>
+</div></div>
+
+<!-- SLIDE 10 -->
+<div class="slide"><div class="card">
+<div class="photo"><img src="foto/11.jpeg"></div>
+<h1>🎂 Rayakan Hari Ini</h1>
+<p>Hari ini tentang kamu.<br>Nikmati dan simpan sebagai kenangan manis 💖</p>
+<button onclick="celebrate()">🎉 Rayakan</button>
+</div></div>
+
+</div>
+</div>
+
+<script>
+let index = 0;
+
+function next(){
+    index++;
+    document.getElementById("slider")
+        .style.transform = `translateX(-${index*100}vw)`;
+}
+
+function unlock(){
+    const music = document.getElementById("music");
+    const pass  = document.getElementById("pass").value;
+
+    if(pass === "sayang"){
+        document.getElementById("lock").style.display = "none";
+        music.currentTime = 0;
+        music.volume = 0.8;
+        music.play();
+    } else {
+        alert("Password salah 😅");
+    }
+}
+
+function celebrate(){
+    const music = document.getElementById("music");
+    if(music.paused) music.play();
+
+    const cx = innerWidth/2, cy = innerHeight/2;
+    for(let i=0;i<90;i++){
+        const h = document.createElement("div");
+        h.className="heart";
+        h.style.left=cx+"px";
+        h.style.top=cy+"px";
+        h.style.setProperty("--x",(Math.random()-0.5)*600+"px");
+        h.style.setProperty("--y",(Math.random()-1)*700+"px");
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
